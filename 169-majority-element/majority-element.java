@@ -1,28 +1,22 @@
+
+
+
+import java.util.HashMap;
+
 class Solution {
     public int majorityElement(int[] nums) {
-        HashMap<Integer, Integer> freq = new HashMap<>();
 
+        HashMap<Integer, Integer> map = new HashMap<>();
 
-for (int num : nums) {
-    if (freq.containsKey(num)) {
-        freq.put(num, freq.get(num) + 1);
-    } else {
-        freq.put(num, 1);
-    }
-}
+        for (int num : nums) {
 
-int maxFreq = 0;
-int maxElement = 0;
+            map.put(num, map.getOrDefault(num, 0) + 1);
 
-for (int num : freq.keySet()) {
-    if (freq.get(num) > maxFreq) {
-        maxFreq = freq.get(num);
-        maxElement = num;
-    }
-}
+            if (map.get(num) > nums.length / 2) {
+                return num;
+            }
+        }
 
-return maxElement;
-      
-        
+        return -1;
     }
 }
